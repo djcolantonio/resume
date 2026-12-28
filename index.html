@@ -1,523 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Daniel Colantonio | API Integration &amp; AI Solutions</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Colantonio, Resume</title>
+<meta name="description" content="Resume of Daniel Colantonio: AI operations, software implementation, housing program operations and case coordination. Long Island, NY, open to remote.">
+<meta property="og:title" content="Daniel Colantonio, Resume">
+<meta property="og:description" content="AI operations, software implementation, housing programs and case coordination.">
+<meta property="og:url" content="https://resume.carrufo.xyz">
+<link rel="canonical" href="https://resume.carrufo.xyz">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root{
-    --bg:#0a0c0f;
-    --bg-alt:#101318;
-    --card:#14171d;
-    --border:#22262e;
-    --text:#eef1f4;
-    --muted:#9aa3ad;
-    --accent:#4ade80;
-    --accent-dim:#1f3d2b;
-    --accent2:#60a5fa;
-    --accent3:#f0a860;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter', -apple-system, sans-serif;
-    line-height:1.6;
-  }
-  h1,h2,h3,h4{ font-family:'Sora', sans-serif; letter-spacing:-0.02em; }
-  a{ color:inherit; text-decoration:none; }
-  .wrap{ max-width:1040px; margin:0 auto; padding:0 28px; }
-
-  /* NAV */
-  nav{
-    position:sticky; top:0; z-index:50;
-    background:rgba(10,12,15,0.85);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border);
-  }
-  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
-  .logo{ font-weight:700; font-size:16px; }
-  .logo span{ color:var(--accent); }
-  nav ul{ list-style:none; display:flex; gap:28px; }
-  nav ul a{ font-size:14px; color:var(--muted); transition:color .15s; }
-  nav ul a:hover{ color:var(--text); }
-  .nav-cta{
-    border:1px solid var(--border); padding:8px 16px; border-radius:8px;
-    font-size:13px; color:var(--text) !important;
-  }
-  .nav-cta:hover{ border-color:var(--accent); color:var(--accent) !important; }
-
-  /* HERO */
-  header.hero{ padding:110px 0 90px; border-bottom:1px solid var(--border); position:relative; overflow:hidden; }
-  header.hero::before{
-    content:''; position:absolute; top:-200px; right:-150px; width:500px; height:500px;
-    background:radial-gradient(circle, rgba(74,222,128,0.10) 0%, rgba(74,222,128,0) 70%);
-    pointer-events:none;
-  }
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:13px; color:var(--accent); font-weight:500;
-    border:1px solid var(--accent-dim); background:rgba(74,222,128,0.06);
-    padding:6px 12px; border-radius:20px; margin-bottom:22px;
-  }
-  .eyebrow::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); }
-  .hero h1{ font-size:46px; font-weight:800; max-width:780px; margin-bottom:20px; }
-  .hero h1 .accent{ color:var(--accent); }
-  .hero p.lead{ font-size:18px; color:var(--muted); max-width:600px; margin-bottom:34px; }
-  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
-  .btn{
-    display:inline-block; padding:12px 22px; border-radius:8px; font-size:14px; font-weight:600;
-    transition:all .15s;
-  }
-  .btn-primary{ background:var(--accent); color:#08130d; }
-  .btn-primary:hover{ opacity:.88; }
-  .btn-secondary{ border:1px solid var(--border); color:var(--text); }
-  .btn-secondary:hover{ border-color:var(--muted); }
-
-  /* SECTION HEADINGS */
-  .section{ padding:90px 0; border-bottom:1px solid var(--border); }
-  .section-tag{ font-size:13px; color:var(--accent); font-weight:600; letter-spacing:.08em; text-transform:uppercase; margin-bottom:12px; }
-  .section h2{ font-size:32px; margin-bottom:18px; }
-  .section > .wrap > p.section-lead{ color:var(--muted); font-size:16px; max-width:640px; margin-bottom:0; }
-
-  /* ABOUT */
-  .about-grid{ display:grid; grid-template-columns:1fr; gap:20px; margin-top:36px; }
-  .about-text p{ color:#c4cad2; font-size:16px; margin-bottom:18px; max-width:720px; }
-  .about-text strong{ color:var(--text); }
-  .timeline{ margin-top:38px; display:grid; gap:0; border-left:2px solid var(--border); padding-left:24px; }
-  .t-item{ position:relative; padding-bottom:28px; }
-  .t-item:last-child{ padding-bottom:0; }
-  .t-item::before{
-    content:''; position:absolute; left:-30px; top:4px; width:10px; height:10px; border-radius:50%;
-    background:var(--accent); box-shadow:0 0 0 4px var(--accent-dim);
-  }
-  .t-role{ font-weight:600; font-size:15px; color:var(--text); }
-  .t-meta{ font-size:13px; color:var(--muted); margin-bottom:6px; }
-  .t-desc{ font-size:14.5px; color:#a6adb6; max-width:600px; }
-
-  /* EDUCATION */
-  .edu-box{
-    margin-top:38px; background:var(--card); border:1px solid var(--border); border-radius:12px;
-    padding:22px 26px;
-  }
-  .edu-degree{ font-weight:600; font-size:15px; color:var(--text); margin-bottom:4px; }
-  .edu-school{ font-size:13.5px; color:var(--muted); margin-bottom:8px; }
-  .edu-honors{ font-size:13px; color:var(--accent); }
-
-  /* PERSONAL BIO */
-  .bio-box{
-    margin-top:22px; display:flex; gap:24px; align-items:center;
-    background:var(--card); border:1px solid var(--border); border-radius:14px; padding:26px;
-  }
-  .bio-photo{
-    width:120px; height:120px; border-radius:50%; object-fit:cover; flex-shrink:0;
-    border:2px solid var(--accent-dim);
-  }
-  .bio-text h3{ font-size:16px; margin-bottom:8px; color:var(--text); }
-  .bio-text p{ font-size:14.5px; color:#c4cad2; line-height:1.6; }
-  @media(max-width:640px){
-    .bio-box{ flex-direction:column; text-align:center; }
-  }
-
-  /* SKILLS */
-  .skills-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:36px; }
-  .skill-card{
-    background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px;
-    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-  }
-  .skill-card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 12px 28px rgba(0,0,0,0.3);
-    border-color:var(--accent-dim);
-  }
-  .skill-card h3{ font-size:15px; margin-bottom:14px; color:var(--text); }
-  .skill-tags{ display:flex; flex-wrap:wrap; gap:8px; }
-  .skill-tags .tag{ transition:transform .15s ease, color .15s ease, border-color .15s ease; }
-  .skill-tags .tag:hover{ transform:translateY(-2px); color:var(--accent); border-color:var(--accent-dim); }
-
-  /* SCROLL REVEAL */
-  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
-  .reveal.visible{ opacity:1; transform:translateY(0); }
-
-  /* PROJECTS */
-  .project-card{
-    background:var(--card); border:1px solid var(--border); border-radius:14px;
-    padding:36px; margin-bottom:26px;
-    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-  }
-  .project-card:hover{
-    transform:translateY(-5px);
-    box-shadow:0 16px 36px rgba(0,0,0,0.35);
-    border-color:var(--accent-dim);
-  }
-  .project-card:last-child{ margin-bottom:0; }
-  .mockup-img{ width:100%; display:block; cursor:zoom-in; transition:filter .2s ease; }
-  .mockup-img:hover{ filter:brightness(1.06); }
-
-  /* LIGHTBOX */
-  .lightbox{
-    display:none; position:fixed; inset:0; z-index:200;
-    background:rgba(5,6,8,0.92); backdrop-filter:blur(4px);
-    align-items:center; justify-content:center; padding:40px;
-    cursor:zoom-out;
-  }
-  .lightbox.open{ display:flex; }
-  .lightbox img{
-    max-width:100%; max-height:100%; border-radius:10px;
-    box-shadow:0 20px 60px rgba(0,0,0,0.5);
-    border:1px solid var(--border);
-  }
-  .lightbox-close{
-    position:absolute; top:24px; right:32px; font-size:32px; color:var(--text);
-    background:none; border:none; cursor:pointer; line-height:1; opacity:.8;
-  }
-  .lightbox-close:hover{ opacity:1; }
-  .project-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:6px; }
-  .project-title{ font-size:22px; font-weight:700; }
-  .project-tagline{ color:var(--muted); font-size:14.5px; margin-bottom:18px; }
-  .project-desc{ color:#c4cad2; font-size:15px; margin-bottom:24px; max-width:680px; }
-  .feature-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; margin-bottom:24px; }
-  .feature-item{ font-size:14px; color:#c4cad2; display:flex; gap:10px; align-items:flex-start; }
-  .feature-item::before{ content:'✓'; color:var(--accent); font-weight:700; flex-shrink:0; }
-  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
-  .tag{
-    font-size:12.5px; padding:5px 11px; border-radius:6px; border:1px solid var(--border);
-    color:var(--muted); background:var(--bg-alt);
-  }
-  .tag.crm{ border-color:var(--accent-dim); color:var(--accent); }
-  .tag.law{ border-color:#1e3350; color:var(--accent2); }
-  .tag.stay{ border-color:#4a3520; color:var(--accent3); }
-
-  /* CONTACT */
-  #contact{ border-bottom:none; }
-  .contact-box{
-    background:var(--card); border:1px solid var(--border); border-radius:14px;
-    padding:48px; text-align:center; margin-top:30px;
-  }
-  .contact-box h3{ font-size:24px; margin-bottom:12px; }
-  .contact-box p{ color:var(--muted); margin-bottom:26px; }
-  footer{ padding:30px 0; text-align:center; color:var(--muted); font-size:13px; }
-
-  /* MOCKUPS */
-  .mockup{
-    border-radius:10px; overflow:hidden; border:1px solid var(--border);
-    margin-bottom:22px; background:#0d1013;
-  }
-  .mockup-bar{
-    height:32px; display:flex; align-items:center; gap:6px; padding:0 12px;
-    background:#15181d; border-bottom:1px solid var(--border);
-  }
-  .mockup-dot{ width:8px; height:8px; border-radius:50%; }
-  .mockup-url{
-    margin-left:8px; font-size:10.5px; color:var(--muted); background:#0d1013;
-    padding:3px 10px; border-radius:5px; border:1px solid var(--border);
-  }
-  .mockup-body{ padding:16px; overflow-x:auto; }
-  .mockup-inner{ min-width:620px; }
-  .m-stats{ display:flex; gap:10px; margin-bottom:12px; }
-  .m-stat{
-    flex:1; background:var(--bg-alt); border:1px solid var(--border); border-radius:8px;
-    padding:10px 12px;
-  }
-  .m-stat-label{ font-size:9.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px; }
-  .m-stat-value{ font-size:16px; font-weight:700; color:var(--text); font-family:'Sora',sans-serif; }
-  .m-stat-value.g{ color:var(--accent); }
-  .m-stat-value.b{ color:var(--accent2); }
-  .m-layout{ display:flex; gap:10px; }
-  .m-side{ width:130px; display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
-  .m-house{
-    background:var(--bg-alt); border:1px solid var(--border); border-radius:6px;
-    padding:7px 9px; font-size:10px; color:#c4cad2;
-  }
-  .m-house-bar{ height:3px; border-radius:2px; margin-top:5px; }
-  .m-table{ flex:1; background:var(--bg-alt); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
-  .m-row{
-    display:grid; gap:8px; padding:8px 12px; font-size:10.5px; color:#c4cad2;
-    border-bottom:1px solid var(--border); align-items:center;
-  }
-  .m-row.crm{ grid-template-columns:1.3fr .8fr .8fr .7fr; }
-  .m-row.law{ grid-template-columns:1.1fr 1fr .9fr .9fr .7fr; }
-  .m-row.stay{ grid-template-columns:1.1fr 1fr .8fr .8fr; }
-  .m-row.head{ font-size:9px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); background:#181c22; }
-  .m-row:last-child{ border-bottom:none; }
-  .m-pill{
-    display:inline-block; font-size:9px; padding:2px 8px; border-radius:20px; font-weight:600;
-  }
-  .m-pill.active{ background:rgba(74,222,128,.14); color:var(--accent); }
-  .m-pill.disc{ background:rgba(154,163,173,.14); color:var(--muted); }
-  .m-pill.otr{ background:rgba(96,165,250,.14); color:var(--accent2); }
-  .m-pill.tv{ background:rgba(250,204,21,.14); color:#facc15; }
-  .m-pill.pr{ background:rgba(74,222,128,.14); color:var(--accent); }
-  .m-name{ color:var(--text); font-weight:600; }
-
-  @media(max-width:640px){
-    .hero h1{ font-size:32px; }
-    .feature-grid{ grid-template-columns:1fr; }
-    .skills-grid{ grid-template-columns:1fr; }
-    nav ul{ display:none; }
-  }
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--sea:#0b5557;--deep:#083c40;--glass:#d5ebe6;--foam:#fff;--ink:#16302f;--soft:#4d6563;--line:#c3d6d2}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--foam)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #e0a100;outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+.top{background:var(--sea);color:#fff;padding:64px 0 52px}
+h1{font-size:clamp(2.5rem,8.2vw,6.1rem);font-weight:750;font-stretch:112%;line-height:.95;letter-spacing:-.035em}
+.lead{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.35;font-weight:450;max-width:33em;margin-top:32px;text-wrap:pretty}
+.contact{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px;list-style:none;padding:0}
+.contact .dl{font-weight:650}
+.pick{position:sticky;top:0;z-index:2;background:var(--glass);border-bottom:1px solid var(--line)}
+.pick .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:12px;padding-bottom:12px}
+.pick p{font-weight:600}
+.pick div div{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:16px;font-weight:550;color:var(--deep);background:none;border:1px solid transparent;border-radius:4px;padding:6px 12px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);color:#fff}
+section{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px 48px;padding:52px 0;border-top:1px solid var(--line)}
+section:first-child{border-top:0}
+h2{font-size:1.35rem;font-weight:700;font-stretch:108%;line-height:1.2;letter-spacing:-.01em}
+h3{font-size:1.45rem;font-weight:700;line-height:1.2;letter-spacing:-.015em}
+.meta{color:var(--soft);margin-top:4px}
+.job+.job{margin-top:48px}
+.job>p:not(.meta){margin-top:12px;max-width:66ch}
+h4{font-size:1.05rem;font-weight:700;margin:26px 0 8px}
+.job ul,.proj{list-style:none;padding:0}
+.job li{padding:5px 12px;margin-left:-12px;max-width:72ch}
+.job li,.sk{transition:background-color .2s,color .2s}
+[data-role] .job li:not(.on),[data-role] .sk:not(.on){color:var(--soft)}
+[data-role] .on{background:var(--glass)}
+.sk{display:grid;grid-template-columns:190px 1fr;gap:4px 24px;padding:9px 12px;margin-left:-12px;border-radius:3px}
+.sk dt{font-weight:650}.sk dd{margin:0}
+.proj li+li{margin-top:22px}.proj p{max-width:66ch}
+.about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:center}
+.about img{display:block;width:100%;height:auto;border-radius:3px}
+footer{background:var(--deep);color:#fff;padding:44px 0}
+footer p{font-size:1.4rem;font-weight:600;line-height:1.35}
+@media(max-width:760px){
+ .wrap{padding:0 20px}.top{padding:44px 0 36px}
+ section{grid-template-columns:minmax(0,1fr);padding:38px 0}
+ .sk,.about{grid-template-columns:minmax(0,1fr)}
+ .pick{position:static}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@page{size:letter;margin:.5in .6in}
+@media print{
+ body{font-size:10pt;line-height:1.34}
+ .wrap{padding:0;max-width:none}
+ .top{background:none;color:var(--ink);padding:0 0 8pt}
+ h1{font-size:27pt}.lead{font-size:11pt;margin-top:6pt;max-width:none}
+ .contact{margin-top:6pt;gap:2pt 14pt}.dl,.pick,footer,.me{display:none!important}
+ section{grid-template-columns:1fr;gap:4pt;padding:8pt 0}
+ h2{font-size:12pt;color:var(--sea);break-after:avoid}h3{font-size:11.5pt;break-after:avoid}h4{font-size:10pt;margin:6pt 0 1pt;break-after:avoid}
+ .meta{margin-top:0}.job+.job{margin-top:10pt}.job>p:not(.meta){margin-top:3pt;max-width:none}
+ .job ul{list-style:disc;padding-left:13pt}
+ .job li{padding:0;margin:1pt 0 0;max-width:none;break-inside:avoid}
+ .on{background:none!important}.job li,.sk{color:var(--ink)!important}
+ .sk{grid-template-columns:120pt 1fr;padding:1.5pt 0;margin:0}
+ .proj li+li{margin-top:4pt}.proj p{max-width:none}
+}
 </style>
 </head>
 <body>
+<header class="top"><div class="wrap">
+ <h1>Daniel Colantonio</h1>
+ <p class="lead">I run a 108-bed recovery housing program and put AI agents to work inside it. I also spent four years at Dealertrack taking more than 30 software implementations live for banks and credit unions.</p>
+ <ul class="contact">
+  <li>Long Island, NY, open to remote</li>
+  <li><a href="mailto:danieljcolantonio@gmail.com">danieljcolantonio@gmail.com</a></li>
+  <li><a href="https://www.linkedin.com/in/daniel-colantonio-0180b0411/">LinkedIn</a></li>
+  <li><a href="https://github.com/djcolantonio">GitHub</a></li>
+  <li class="dl"><a href="Daniel-Colantonio-Resume.pdf">Download PDF</a></li>
+ </ul>
+</div></header>
 
-<nav>
-  <div class="wrap">
-    <div class="logo">Daniel <span>Colantonio</span></div>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="Daniel-Colantonio-Resume.pdf" target="_blank">Resume</a></li>
-    </ul>
-    <a class="nav-cta" href="mailto:danieljcolantonio@gmail.com">Get in touch</a>
-  </div>
-</nav>
+<div class="pick"><div class="wrap"><p id="q">Highlight experience in</p>
+ <div role="group" aria-labelledby="q">
+  <button data-r="ai" aria-pressed="false">AI operations</button>
+  <button data-r="implementation" aria-pressed="false">Implementation</button>
+  <button data-r="housing" aria-pressed="false">Housing programs</button>
+  <button data-r="case" aria-pressed="false">Case management</button>
+ </div></div></div>
 
-<section class="section" id="about" style="padding-top:60px;">
-  <div class="wrap">
-    <div class="section-tag">About</div>
-    <div class="about-grid" style="margin-top:12px;">
-      <div class="about-text">
-        <p>I spent four years as a <strong>Technical Business Analyst at Dealertrack (Cox Automotive)</strong>, serving as the primary technical point of contact for escalated partner support across a digital retailing SaaS platform used by thousands of dealerships and lending institutions nationwide. I managed a portfolio of 30+ concurrent partner cases at a time, tracked them through Salesforce across the full support lifecycle, and used Splunk and Postman to diagnose the root cause of connectivity and integration failures.</p>
-        <p>Since August 2019 I have operated <strong>Safe Haven Sober Living</strong>, a multi-property sober living and transitional housing program with 100+ beds across four properties under contract with Nassau County Social Services. I manage the full resident intake process, serve as the primary point of contact for DSS case workers, handle compliance reporting and drug testing protocols, and oversee all financial operations including budgets, accounts receivable, and vendor contracts.</p>
-        <p>I am also the sole developer behind the program's internal technology. I built <strong>SafeHavenCRM</strong> in React, Node.js, and Supabase to manage intake, drug testing, rent payments, and DSS communications, and built an autonomous AI email agent using the Claude API and Gmail OAuth2 that classifies inquiries, drafts replies, and creates CRM records automatically. I administer the Supabase database directly, writing the schema and SQL behind the platform, and have carried that same skill set into consulting projects for other small businesses.</p>
-      </div>
-    </div>
-    <div class="timeline">
-      <div class="t-item reveal">
-        <div class="t-role">Operations Manager / Technical Lead, Safe Haven Sober Living</div>
-        <div class="t-meta">Nassau County, NY · August 2019 – Present</div>
-        <div class="t-desc">Operate a multi-property sober living and transitional housing program with 100+ beds across four properties under contract with Nassau County Social Services. Manage resident intake, DSS case worker coordination, compliance reporting, drug testing, and all financial operations, while serving as sole developer of SafeHavenCRM, a Claude powered AI email agent, and the Supabase database and infrastructure behind the platform.</div>
-      </div>
-      <div class="t-item reveal">
-        <div class="t-role">Technical Business Analyst (Partner Integration), Dealertrack (Cox Automotive)</div>
-        <div class="t-meta">North Hills, NY · October 2018 – December 2022</div>
-        <div class="t-desc">Served as primary technical point of contact for escalated partner support across Dealertrack's digital retailing SaaS platform. Managed 30+ concurrent partner cases through Salesforce, diagnosed integration failures using Splunk and Postman, and coordinated with Engineering, Infrastructure, QA, and Product teams to resolve issues affecting live partner environments.</div>
-      </div>
-    </div>
-    <div class="edu-box">
-      <div class="edu-degree">B.S. in Computer Information Systems</div>
-      <div class="edu-school">Quinnipiac University, School of Business · Hamden, CT · May 2018</div>
-      <div class="edu-honors">Cum Laude, GPA 3.5, Dean's List</div>
-    </div>
-    <div class="bio-box reveal">
-      <img class="bio-photo" src="daniel-photo.jpg" alt="Daniel Colantonio" />
-      <div class="bio-text">
-        <h3>A bit about me</h3>
-        <p>I'm Daniel. I like to live an active lifestyle, I have my Animal Flow and Pilates certification, and functional movement is a very important part of my life. I enjoy writing, traveling, and hanging out with friends.</p>
-      </div>
-    </div>
-  </div>
+<main class="wrap">
+<section><h2>Experience</h2><div>
+ <article class="job">
+  <h3>Operations Lead, Safe Haven Sober Living</h3>
+  <p class="meta">Nassau County, NY. August 2019 to present</p>
+  <p>Recovery housing with four residences and 108 beds. Residents pay privately or are placed by Nassau County DSS (about 20%).</p>
+  <h4>Program operations</h4>
+  <ul>
+   <li data-t="housing">Manage day-to-day operations across all four residences, filling beds through treatment facilities, outpatient providers and DSS</li>
+   <li data-t="housing">Manage about $360K in annual program revenue for the two residences I directly oversee, including billing, collections, budgets, upkeep and vendors</li>
+   <li data-t="housing case implementation">Lead and train a staff of four on intake, documentation and incident reporting</li>
+   <li data-t="housing case">Helping plan the proposed conversion of two residences to emergency shelter use with Nassau County DSS, including HMIS data reporting</li>
+  </ul>
+  <h4>Intake and case coordination</h4>
+  <ul>
+   <li data-t="housing case">Run the full resident lifecycle: referral review, screening interviews, eligibility and payment source, placement, orientation and discharge</li>
+   <li data-t="housing case">Serve as primary contact for DSS case workers, keeping case updates and compliance documentation current</li>
+   <li data-t="housing case">Coordinate with outpatient treatment providers to keep residents connected to care</li>
+   <li data-t="housing case">Set house structure (chores, curfew, drug testing), report results as required, and handle urgent after-hours situations</li>
+  </ul>
+  <h4>AI and systems</h4>
+  <ul>
+   <li data-t="ai implementation case">Designed and built the program’s CRM and operations portal (React, Node.js, Supabase), moved records off paper and rolled it out to staff</li>
+   <li data-t="ai implementation">Built an MCP server so Claude can look up records, log calls, post payments and update leads, and connected it to Gmail, Drive, Calendar and the phone system</li>
+   <li data-t="ai">Deployed an email agent that sorts inquiries, answers routine questions, drafts complex replies for approval and creates CRM leads</li>
+   <li data-t="ai">Deployed an intake agent that texts new leads toward a screening call; pulled it back after a poor first run and relaunched it with owner approval on each text and written rules</li>
+   <li data-t="ai">Run scheduled agents for referral research, partner follow-up and daily staff briefings, with a person approving outgoing email</li>
+   <li data-t="ai implementation">Own database administration, SQL reporting, API security and releases through GitHub and Vercel</li>
+  </ul>
+ </article>
+ <article class="job">
+  <h3>Technical Business Analyst, Partner Integration, Dealertrack (Cox Automotive)</h3>
+  <p class="meta">North Hills, NY. October 2018 to December 2022</p>
+  <p>Primary technical contact for partner implementations on a digital retailing platform used by thousands of dealerships and lenders.</p>
+  <ul style="margin-top:12px">
+   <li data-t="ai implementation housing case">Owned 30+ bank and credit union implementations from kickoff to go-live, on timelines of 1 to 18 months</li>
+   <li data-t="implementation">Gathered requirements, configured the platform in XML, mapped data and ran integration testing with partner and internal teams</li>
+   <li data-t="implementation case">Managed 30+ open partner cases at a time in Salesforce, documenting each through to resolution</li>
+   <li data-t="ai implementation">Diagnosed API, configuration and data-mapping failures using Postman and Splunk</li>
+   <li data-t="ai implementation housing case">Trained lending partners on the product, integration requirements and operating procedures</li>
+   <li data-t="implementation">Worked across Engineering, QA, Product and Infrastructure, and led change communication for platform upgrades</li>
+   <li data-t="implementation">Provided on-call production support for deployments and live incidents</li>
+  </ul>
+ </article>
+ <article class="job">
+  <h3>Earlier internships</h3>
+  <p class="meta">The NPD Group, Port Washington, NY (June to October 2018)<br>Cintas, Branford, CT (September 2017 to February 2018)</p>
+ </article>
+</div></section>
+
+<section><h2>Projects</h2>
+ <ul class="proj">
+  <li><h3>Case Docket</h3><p>Website and case management CRM for a small law practice, built with Claude. Inquiries from <a href="https://ossalawny.com">ossalawny.com</a> go straight into the case database. 2026.</p></li>
+  <li><h3>Salty Skins Retreats</h3><p>Booking website and operations CRM for a yoga retreat business, built with Claude, with Stripe payments, automated confirmations and synced guest records. 2026.</p></li>
+ </ul>
 </section>
 
-<section class="section" id="skills">
-  <div class="wrap">
-    <div class="section-tag">Skills</div>
-    <div class="skills-grid" style="margin-top:12px;">
-      <div class="skill-card reveal">
-        <h3>API &amp; Technical Support</h3>
-        <div class="skill-tags">
-          <span class="tag">API Integration &amp; Partner Onboarding</span>
-          <span class="tag">Escalated Support</span>
-          <span class="tag">Postman</span>
-          <span class="tag">Splunk Log Analysis</span>
-          <span class="tag">SQL</span>
-          <span class="tag">Production Incident Management</span>
-        </div>
-      </div>
-      <div class="skill-card reveal">
-        <h3>AI &amp; Automation</h3>
-        <div class="skill-tags">
-          <span class="tag">Claude API Integration</span>
-          <span class="tag">Autonomous AI Agents</span>
-          <span class="tag">AI Tool Calling / Structured Actions</span>
-          <span class="tag">Gmail OAuth2</span>
-          <span class="tag">Workflow Automation</span>
-        </div>
-      </div>
-      <div class="skill-card reveal">
-        <h3>Platforms &amp; Development</h3>
-        <div class="skill-tags">
-          <span class="tag">React</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">Supabase (Postgres) Administration</span>
-          <span class="tag">Vercel</span>
-          <span class="tag">GitHub</span>
-          <span class="tag">Stripe &amp; Resend APIs</span>
-        </div>
-      </div>
-      <div class="skill-card reveal">
-        <h3>Business Operations</h3>
-        <div class="skill-tags">
-          <span class="tag">Salesforce CRM (Case Management)</span>
-          <span class="tag">Agile / Rally</span>
-          <span class="tag">Compliance &amp; Regulatory Reporting</span>
-          <span class="tag">Financial Operations &amp; AR</span>
-          <span class="tag">Cross-Functional Coordination</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<section><h2>Skills</h2><dl>
+ <div class="sk" data-t="ai"><dt>AI</dt><dd>Agent design and deployment, tool calling, MCP servers, prompt engineering, human review, output evaluation, Claude, Claude Code, Claude API, OpenAI API</dd></div>
+ <div class="sk" data-t="implementation"><dt>Implementation</dt><dd>Requirements, configuration, data mapping and migration, integration testing, go-live support, onboarding, training, change management</dd></div>
+ <div class="sk" data-t="housing"><dt>Housing programs</dt><dd>Recovery and transitional housing, occupancy, billing and collections, budgeting, property and vendor management, staff supervision</dd></div>
+ <div class="sk" data-t="case"><dt>Case management</dt><dd>Intake and screening, care coordination, case notes, compliance reporting, drug testing, discharge, crisis response, confidential records</dd></div>
+ <div class="sk" data-t="ai implementation"><dt>Technical</dt><dd>REST APIs, OAuth 2.0, JSON, XML, SQL, JavaScript, Node.js, React, Supabase (Postgres), Postman, Splunk, Salesforce, GitHub, Vercel, Agile</dd></div>
+</dl></section>
 
-<section class="section" id="work">
-  <div class="wrap">
-    <div class="section-tag">Recent Work</div>
-    <h2>Three products, built for how people actually work</h2>
-    <p class="section-lead">Live tools built for operators who needed something better than a spreadsheet.</p>
+<section><h2>Education</h2><div>
+ <h3>B.S., Computer Information Systems</h3>
+ <p class="meta">Quinnipiac University, Hamden, CT. May 2018</p>
+ <p>Cum Laude, GPA 3.5, Dean’s List. First Aid certified.</p>
+</div></section>
 
-    <div style="margin-top:40px;">
-      <div class="project-card reveal">
-        <div class="project-head">
-          <div>
-            <div class="project-title">Safe Haven CRM</div>
-          </div>
-        </div>
-        <div class="project-tagline">Sober Living / Healthcare</div>
+<section class="me"><h2>Outside work</h2><div class="about">
+ <img src="daniel-photo.jpg" width="900" height="504" alt="Daniel surfing a small green wave">
+ <p>I like to stay active. I’m certified in Animal Flow and Pilates, and I enjoy writing, traveling and time with friends.</p>
+</div></section>
+</main>
 
-        <div class="mockup">
-          <div class="mockup-bar">
-            <span class="mockup-dot" style="background:#ff5f57"></span>
-            <span class="mockup-dot" style="background:#febc2e"></span>
-            <span class="mockup-dot" style="background:#28c840"></span>
-            <span class="mockup-url">app.safehavencrm.com/dashboard</span>
-          </div>
-          <img class="mockup-img" src="https://www.carrufo.xyz/portfolio-images/safehaven-dashboard.png" alt="SafeHaven CRM dashboard showing resident accounts, occupancy, and accounts receivable" loading="lazy" onclick="openLightbox(this.src, this.alt)" />
-        </div>
-
-        <p class="project-desc">Built for a sober living operator who was running everything through spreadsheets and sticky notes. Leads come in straight from the website, resident payments and notes are tracked automatically, bookkeeping runs through the same system, and an AI agent handles the email follow-up.</p>
-        <div class="tag-row">
-          <span class="tag crm">CRM</span>
-          <span class="tag crm">Lead Capture</span>
-          <span class="tag crm">Bookkeeping</span>
-          <span class="tag crm">AI Email Agent</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-head">
-          <div>
-            <div class="project-title">Case Docket</div>
-          </div>
-        </div>
-        <div class="project-tagline">Legal / Law Office</div>
-
-        <div class="mockup">
-          <div class="mockup-bar">
-            <span class="mockup-dot" style="background:#ff5f57"></span>
-            <span class="mockup-dot" style="background:#febc2e"></span>
-            <span class="mockup-dot" style="background:#28c840"></span>
-            <span class="mockup-url">ossalawny.com</span>
-          </div>
-          <img class="mockup-img" src="https://www.carrufo.xyz/portfolio-images/casedocket-home.png" alt="Case Docket dashboard showing this week's court dates and deadlines" loading="lazy" onclick="openLightbox(this.src, this.alt)" />
-        </div>
-
-        <p class="project-desc">Built and deployed ossalawny.com, the public website for a traffic and criminal defense law practice, with its contact form wired directly into the internal Case Docket CRM so new inquiries route into the case database automatically. Cases are tracked from intake to close, court date reminders go out by email every day, and an AI summary built on Claude gives a quick read on where every case stands.</p>
-        <div class="tag-row">
-          <span class="tag law">Case Management</span>
-          <span class="tag law">Client Website</span>
-          <span class="tag law">Court Reminders</span>
-          <span class="tag law">AI Case Summaries</span>
-        </div>
-        <div class="tag-row" style="margin-top:14px;">
-          <a class="tag law" href="https://ossalawny.com" target="_blank" style="cursor:pointer;">Visit ossalawny.com &rarr;</a>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-head">
-          <div>
-            <div class="project-title">Salty Skins CRM</div>
-          </div>
-        </div>
-        <div class="project-tagline">Wellness / Retreats</div>
-
-        <div class="mockup">
-          <div class="mockup-bar">
-            <span class="mockup-dot" style="background:#ff5f57"></span>
-            <span class="mockup-dot" style="background:#febc2e"></span>
-            <span class="mockup-dot" style="background:#28c840"></span>
-            <span class="mockup-url">saltyskinsyoga.com</span>
-          </div>
-          <img class="mockup-img" src="https://www.carrufo.xyz/portfolio-images/saltyskins-overview.png" alt="Salty Skins retreat operations dashboard showing arrivals, collected revenue, and tasks" loading="lazy" onclick="openLightbox(this.src, this.alt)" />
-        </div>
-
-        <p class="project-desc">Built and deployed saltyskinsyoga.com, a retreat booking website with Stripe payment integration, connected directly to an internal CRM so guest inquiries and bookings sync automatically with retreat and financial data. Bookkeeping and finances live in the same dashboard as bookings and arrivals, so nothing gets tracked twice.</p>
-        <div class="tag-row">
-          <span class="tag stay">CRM</span>
-          <span class="tag stay">Booking Website</span>
-          <span class="tag stay">Stripe Payments</span>
-          <span class="tag stay">Retreat Ops</span>
-        </div>
-        <div class="tag-row" style="margin-top:14px;">
-          <a class="tag stay" href="https://saltyskinsyoga.com" target="_blank" style="cursor:pointer;">Visit saltyskinsyoga.com &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="contact">
-  <div class="wrap">
-    <div class="section-tag">Contact</div>
-    <h2>Let's connect</h2>
-    <div class="contact-box">
-      <h3>Open to new opportunities</h3>
-      <p>Actively exploring API integration and AI solutions roles, reach out anytime.</p>
-      <div class="hero-actions" style="justify-content:center;">
-        <a class="btn btn-primary" href="mailto:danieljcolantonio@gmail.com">danieljcolantonio@gmail.com</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/daniel-colantonio-0180b0411/" target="_blank">LinkedIn</a>
-        <a class="btn btn-secondary" href="https://github.com/djcolantonio" target="_blank">GitHub</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  © 2026 Daniel Colantonio
-</footer>
-
-<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-  <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
-  <img id="lightbox-img" src="" alt="" />
-</div>
+<footer><div class="wrap"><p>Hiring, or know someone who is?<br><a href="mailto:danieljcolantonio@gmail.com">danieljcolantonio@gmail.com</a></p></div></footer>
 
 <script>
-  function openLightbox(src, alt) {
-    const lb = document.getElementById('lightbox');
-    const img = document.getElementById('lightbox-img');
-    img.src = src;
-    img.alt = alt || '';
-    lb.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox(e) {
-    if (e) e.stopPropagation();
-    const lb = document.getElementById('lightbox');
-    lb.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
-  });
-  document.getElementById('lightbox-img').addEventListener('click', (e) => e.stopPropagation());
-
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  revealEls.forEach((el) => io.observe(el));
+const root=document.querySelector('main'),btns=[...document.querySelectorAll('[data-r]')],items=[...document.querySelectorAll('[data-t]')];
+function show(r){
+  if(!btns.some(b=>b.dataset.r===r))r='';
+  if(r)root.dataset.role=r;else delete root.dataset.role;
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
+  items.forEach(i=>i.classList.toggle('on',!!r&&i.dataset.t.split(' ').includes(r)));
+}
+btns.forEach(b=>b.onclick=()=>{const r=b.getAttribute('aria-pressed')==='true'?'':b.dataset.r;show(r);history.replaceState(null,'',r?'#'+r:location.pathname)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
 </script>
-
 </body>
 </html>
